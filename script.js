@@ -1,5 +1,5 @@
 // ============================================
-// CONVENIÊNCIA PRAEIRA — script.js
+// CONVENIÊNCIA PRAIEIRA — script.js
 // Vanilla JS · Sem dependências externas
 // ============================================
 
@@ -180,14 +180,15 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
  * Adiciona classe .visible aos elementos com data-animate
  */
 (function initScrollAnimations() {
-  const elements = $$('.product-card, .feature-card, .testimonial-card, .faq-item');
+  const elements = $$('.product-card, .store-card, .feature-card, .testimonial-card, .gallery__item, .faq-item');
 
   if (!elements.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   elements.forEach((el, i) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(24px)';
-    el.style.transition = `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s`;
+    el.style.transition = `opacity 0.5s ease ${(i % 4) * 0.08}s, transform 0.5s ease ${(i % 4) * 0.08}s`;
   });
 
   const observer = new IntersectionObserver(
@@ -195,8 +196,10 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.transform = '';
           observer.unobserve(entry.target);
+          // Libera as transições próprias (hover) após a entrada
+          setTimeout(() => { entry.target.style.transition = ''; }, 900);
         }
       });
     },
@@ -223,15 +226,30 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach(link => {
-            link.style.color = link.getAttribute('href') === `#${id}`
-              ? 'var(--color-gold)'
-              : '';
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
           });
         }
       });
     },
-    { threshold: 0.4 }
+    { threshold: 0, rootMargin: '-45% 0px -50% 0px' }
   );
 
   sections.forEach(s => observer.observe(s));
+})();
+
+// === SEÇÃO: HORÁRIO DE HOJE ===
+
+/**
+ * Destaca na tabela de horários o dia da semana atual.
+ */
+(function initTodayHours() {
+  const today = new Date().getDay();
+  const row = $(`.hours-table tr[data-day="${today}"]`);
+  if (!row) return;
+
+  row.classList.add('is-today');
+  const badge = document.createElement('span');
+  badge.className = 'hours-table__today';
+  badge.textContent = 'Hoje';
+  row.firstElementChild.appendChild(badge);
 })();
