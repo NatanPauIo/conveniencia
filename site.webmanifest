@@ -2,8 +2,8 @@
   "name": "Conveniência Praieira",
   "short_name": "Praieira",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "favicon/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "favicon/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "theme_color": "#0F5C6E",
   "background_color": "#FAF7F2",
